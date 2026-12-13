@@ -1,0 +1,41 @@
+name: Feature or Enhancement
+description: Propose a UI, motion, shader, accessibility, or tooling improvement
+title: "[Enhancement]: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Focus area
+      options:
+        - UI & Visual Craft
+        - Motion & WebGL2 Shaders
+        - Project Metadata & Media Sync
+        - Performance & Accessibility
+        - CI & Developer Tooling
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or opportunity
+      description: What user need, friction point, or technical gap does this address?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change and acceptance checks
+      description: Describe the target behavior and observable checks that prove it works.
+    validations:
+      required: true
+
+  - type: textarea
+    id: design_alignment
+    attributes:
+      label: Alignment with client/DESIGN.md
+      description: Note any impact on the Orbital Telemetry palette, WebGL context budget, reduced-motion behavior, or mobile layout.
+    validations:
+      required: false

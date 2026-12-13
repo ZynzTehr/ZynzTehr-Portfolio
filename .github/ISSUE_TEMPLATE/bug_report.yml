@@ -1,0 +1,65 @@
+name: Bug Report
+description: Report a rendering, shader, layout, accessibility, or build defect on work.jorgebucio.com
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue on **ZynzTehr Portfolio**. Include exact steps and viewport details so the defect can be reproduced deterministically.
+
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Affected surface
+      description: Which part of the portfolio or build pipeline exhibits the bug?
+      options:
+        - Prologue (/#/)
+        - Orbital Carousel (/#/home)
+        - Project Stage (inline notched view)
+        - Repository Index & Search
+        - WebGL2 Shaders / Three.js Earth
+        - Repository Sync & Art Scripts (client/scripts/)
+        - GitHub Actions CI / Vercel Deployment
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Ordered steps from initial URL load to the observed defect.
+      placeholder: |
+        1. Open https://work.jorgebucio.com/#/home
+        2. Click the search input to unlock the repository index
+        3. Select a card to open the inline stage
+    validations:
+      required: true
+
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected vs. actual behavior
+      description: State what should happen alongside what actually occurred.
+      placeholder: |
+        Expected: ...
+        Actual: ...
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: OS, browser, and viewport
+      description: Include browser version, pointer type (mouse vs. touch), and approximate screen size.
+      placeholder: "macOS 15 / Chrome 157 (1440x900) or iOS 19 Safari (iPhone 16)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Console output or screenshots
+      description: Paste any DevTools console/WebGL errors or attach screenshots/recordings.
+    validations:
+      required: false

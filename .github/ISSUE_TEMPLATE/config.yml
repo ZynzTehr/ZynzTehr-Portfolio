@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Live Portfolio (work.jorgebucio.com)
+    url: https://work.jorgebucio.com/
+    about: Inspect the deployed production build before filing a visual or interaction report.
+  - name: Profile Hub (jorgebucio.com)
+    url: https://jorgebucio.com/
+    about: Visit Jorge Bucio's main engineering profile and direct contact links.

@@ -1,0 +1,43 @@
+name: Agent Ticket
+description: Scoped engineering ticket with explicit file boundaries and verification gates
+title: "[Ticket]: "
+labels: ["ready-for-agent"]
+body:
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: Concrete outcome this ticket must deliver.
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Relevant files and boundaries
+      description: Paths to inspect or change, plus invariants that must remain intact.
+      placeholder: |
+        - client/src/...
+        - Preserve decisions in client/DESIGN.md
+    validations:
+      required: false
+
+  - type: textarea
+    id: verification
+    attributes:
+      label: Acceptance gates and verification commands
+      description: Exact checks that must pass before closing this ticket.
+      value: |
+        - [ ] `npm --prefix client run check`
+        - [ ] `npx --prefix client tsc -b client`
+        - [ ] `SKIP_REPO_SYNC=1 npm --prefix client run build`
+    validations:
+      required: true
+
+  - type: input
+    id: dependencies
+    attributes:
+      label: Parent map or blockers
+      description: Optional parent wayfinder map or blocking issue numbers (for example, Part of #1, Blocked by #2).
+    validations:
+      required: false
