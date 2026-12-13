@@ -343,7 +343,7 @@ async function resolveMilestoneDate(repo, id, headers) {
   try {
     const res = await fetch(
       `https://api.github.com/repos/${GITHUB_USERNAME}/${repo.name}/commits?per_page=6`,
-      { headers },
+      { headers, signal: AbortSignal.timeout(10000) },
     );
     if (res.ok) {
       const commits = await res.json();
@@ -376,7 +376,7 @@ async function syncRepositories() {
 
   const response = await fetch(
     `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated`,
-    { headers },
+    { headers, signal: AbortSignal.timeout(10000) },
   );
 
   if (!response.ok) {
@@ -471,13 +471,17 @@ function writeProjects(projects) {
  * deploy. On any error, keep the checked-in projects.json (with overrides
  * re-applied) and continue.
  */
-syncRepositories().catch((error) => {
-  console.warn(`Sync skipped, keeping the checked-in projects.json: ${error.message || error}`);
-  try {
-    const existing = JSON.parse(fs.readFileSync(OUTPUT_PATH, "utf8"));
-    writeProjects(applyMediaOverrides(existing));
-  } catch (readError) {
-    console.error("No usable projects.json to fall back to:", readError);
-    process.exit(1);
-  }
-});
+if (process.env.SKIP_REPO_SYNC === "1" || process.env.SKIP_REPO_SYNC === "true") {
+  console.log("SKIP_REPO_SYNC is set; keeping committed src/data/projects.json.");
+} else {
+  syncRepositories().catch((error) => {
+    console.warn(`Sync skipped, keeping the checked-in projects.json: ${error.message || error}`);
+    try {
+      const existing = JSON.parse(fs.readFileSync(OUTPUT_PATH, "utf8"));
+      writeProjects(applyMediaOverrides(existing));
+    } catch (readError) {
+      console.error("No usable projects.json to fall back to:", readError);
+      process.exit(1);
+    }
+  });
+}
