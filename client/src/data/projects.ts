@@ -115,6 +115,7 @@ export function formatProjectDate(isoDate?: string): string {
 }
 
 const CATEGORY_MAP: Record<string, Project["category"]> = {
+  pocketstead: "Web Application",
   musicport: "Full-Stack",
   "vscode-fx": "3D & Creative UI",
   anibeam: "Full-Stack",

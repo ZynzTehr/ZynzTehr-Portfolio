@@ -144,6 +144,11 @@ const BASELINE_MILESTONE_DATES = {
 };
 
 const CURATED_REPO_METADATA = {
+  pocketstead: {
+    category: "Web Application",
+    techStack: ["React", "TypeScript", "Tailwind CSS", "GSAP"],
+    topics: ["reentry-support", "money-calendar", "print-to-resume"],
+  },
   "zynztehr-profile": {
     category: "3D & Creative UI",
     techStack: ["React", "TypeScript", "Three.js", "GSAP"],

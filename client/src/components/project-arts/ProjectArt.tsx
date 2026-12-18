@@ -27,6 +27,7 @@ import TorqueLineArt from "./TorqueLineArt";
 import NextChapterWeekOneArt from "./NextChapterWeekOneArt";
 import VscodeFxArt from "./VscodeFxArt";
 import ZynzTehrProfileArt from "./ZynzTehrProfileArt";
+import PocketsteadArt from "./PocketsteadArt";
 
 interface ProjectArtProps {
   projectId: string;
@@ -60,6 +61,8 @@ const ProjectArt: React.FC<ProjectArtProps> = ({
       return <NextChapterWeekOneArt />;
     case "vscode-fx":
       return <VscodeFxArt />;
+    case "pocketstead":
+      return <PocketsteadArt />;
     case "new-age-chess":
     case "newagechess":
       return <NewAgeChessArt />;

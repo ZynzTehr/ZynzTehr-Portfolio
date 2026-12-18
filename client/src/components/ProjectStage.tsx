@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { formatProjectDate, type Project } from "../data/projects";
 import { GithubIcon } from "./Icon";
+import ProjectArt from "./project-arts/ProjectArt";
 import Asciify from "./canvasui/Asciify";
 import GlyphRain from "./canvasui/GlyphRain";
 
@@ -271,6 +272,8 @@ const ProjectStage: React.FC<ProjectStageProps> = ({
   }, [closeRequest, requestClose]);
 
   const formattedDate = formatProjectDate(project.updatedAt);
+  // A snapshot that fails to load gives way to the project's own art, as on the cards.
+  const [brokenImage, setBrokenImage] = useState<string | null>(null);
 
   return (
     <article
@@ -297,6 +300,10 @@ const ProjectStage: React.FC<ProjectStageProps> = ({
                   playsInline
                   className="notched-media-asset"
                 />
+              ) : brokenImage === project.previewImage ? (
+                <div className="notched-media-asset">
+                  <ProjectArt projectId={project.id} projectName={project.name} />
+                </div>
               ) : (
                 <img
                   key={project.previewImage}
@@ -304,6 +311,7 @@ const ProjectStage: React.FC<ProjectStageProps> = ({
                   alt={`${project.name} application view`}
                   crossOrigin="anonymous"
                   className="notched-media-asset"
+                  onError={() => setBrokenImage(project.previewImage)}
                 />
               )}
             </Asciify>
