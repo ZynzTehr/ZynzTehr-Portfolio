@@ -1,11 +1,13 @@
 import React, { Suspense, lazy } from "react";
-import { HashRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { HashRouter as Router, Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout";
 import Landing from "./pages/Landing";
+import NotFound from "./pages/NotFound";
 import { loadHome } from "./lib/loadHome";
 
 // Act I to III (three.js globe, carousel, index, coda) load as their own chunk.
 // The prologue prefetches it while its beats play, so Launch never waits.
+// NotFound stays in the entry chunk: it must work while that chunk is unreachable.
 const Home = lazy(loadHome);
 
 const App: React.FC = () => {
@@ -16,7 +18,7 @@ const App: React.FC = () => {
           <Routes>
             <Route path="/" element={<Landing />} />
             <Route path="/home" element={<Home />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </Layout>

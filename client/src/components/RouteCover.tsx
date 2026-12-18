@@ -29,12 +29,12 @@ const RouteCover: React.FC = () => {
     const field = fieldRef.current;
     const mark = markRef.current;
     if (!field || !mark) return;
-    const { phase, origin } = snapshot;
+    const { phase, origin, markVisible } = snapshot;
 
     if (phase === "covering") {
       const at = `${origin.x}px ${origin.y}px`;
       gsap.set(field, { opacity: 1, clipPath: `circle(0% at ${at})` });
-      gsap.set(mark, { opacity: 0, scale: 0.35, rotate: -30, x: 0, y: 0 });
+      gsap.set(mark, { opacity: markVisible ? 1 : 0, scale: 0.35, rotate: -30, x: 0, y: 0 });
       const tl = gsap.timeline({
         onComplete: () => {
           setCoverState({ phase: coverRuntime.dockTarget ? "docking" : "covered" });

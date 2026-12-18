@@ -1903,6 +1903,428 @@ body::-webkit-scrollbar {
 }
 
 /* ------------------------------------------------------------------ */
+/* Not found: the mark's ring widens into the orbit of every system     */
+/* ------------------------------------------------------------------ */
+
+/* Full-bleed like the prologue. Phones read in one column (words, orbit,
+   telemetry); from 900px wide, and on short screens, the words and telemetry
+   sit left and the orbit right, each centred on the screen's height. */
+.not-found {
+  position: relative;
+  width: 100vw;
+  min-height: 100svh;
+  margin: -1.5rem calc(50% - 50vw);
+  /* Sideways only: on Return the scene glides to the centre of the screen. */
+  overflow-x: clip;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "words"
+    "orbit"
+    "telemetry";
+  align-content: center;
+  row-gap: clamp(1.5rem, 4vh, 2.25rem);
+  padding: clamp(3rem, 9vh, 4.5rem) clamp(1.25rem, 6vw, 6rem) 3rem;
+}
+
+.portfolio-app-root:has(.not-found) .footer-hud {
+  margin-top: 0;
+}
+
+.not-found__words {
+  grid-area: words;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.not-found__kicker {
+  margin: 0;
+  /* Measured under a full cursor-fluid trail on the bare void, the act kicker's
+     ice falls just under 4.5:1 (4.4); the lighter ice holds 5.6:1. */
+  color: #93c5fd;
+}
+.not-found__title,
+.fault__title {
+  margin: 0;
+  max-width: 16ch;
+  font-size: clamp(1.75rem, 3.4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+/* Focus lands on the heading on arrival, for screen readers; it is no control. */
+.not-found__title:focus,
+.fault__title:focus {
+  outline: none;
+}
+.not-found__line,
+.fault__line {
+  margin: 0;
+  max-width: 44ch;
+  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+  line-height: 1.55;
+  color: #fff;
+}
+.not-found__actions {
+  margin-top: 0.5rem;
+}
+
+.not-found__orbit {
+  grid-area: orbit;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+/* The scene's box is centred on the mark (so is its viewBox), so the lock-on
+   and the fold into the cover turn about the mark. It rides above the words
+   while it glides. */
+.not-found__scene {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 560px;
+  touch-action: pan-y pinch-zoom;
+}
+.nf-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 342 / 224;
+  overflow: visible;
+  pointer-events: none;
+}
+.nf-scene .brand-mark-art {
+  filter: drop-shadow(0 0 14px rgba(68, 116, 255, 0.55));
+}
+/* The mark's own satellite hides: the traveller is drawn in its place, and the
+   navy halo it leaves in the mark shows the empty berth as a notch. */
+.nf-scene .brand-mark-satellite {
+  visibility: hidden;
+}
+.nf-orbit {
+  fill: none;
+  stroke: #7cc4f5;
+  stroke-width: 0.9;
+}
+.nf-dots {
+  fill: #7cc4f5;
+}
+.nf-sat-halo {
+  fill: #03060f;
+}
+.nf-sat {
+  fill: #93d2fb;
+  filter: drop-shadow(0 0 3px rgba(147, 210, 251, 0.9));
+}
+.nf-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 16;
+}
+/* A pointer turns the ring from the orbit itself; touch swipes the scene. */
+@media (pointer: fine) {
+  .nf-hit {
+    pointer-events: stroke;
+    cursor: pointer;
+  }
+}
+
+.not-found__stepper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.not-found__counter {
+  min-width: 9ch;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-align: center;
+  color: var(--text-secondary);
+}
+/* Holds the height of a system with both links, so a step never moves the page. */
+.not-found__readout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 8.75rem;
+  text-align: center;
+}
+.not-found__name {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+.not-found__meta {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
+}
+.not-found__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.not-found__telemetry {
+  grid-area: telemetry;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+.not-found__telemetry p {
+  margin: 0;
+}
+.not-found__key {
+  margin-right: 0.6em;
+  font-weight: 600;
+}
+
+/* Short screens get the columns only with room for them: a 400% zoom (about
+   320x256) falls back to the single column, which reflows. */
+@media (min-width: 900px), (max-height: 560px) and (min-width: 560px) {
+  .not-found {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-areas:
+      ". orbit"
+      "words orbit"
+      "telemetry orbit"
+      ". orbit";
+    column-gap: clamp(2rem, 11vw, 10rem);
+    align-items: center;
+    padding-inline: max(clamp(1.5rem, 6vw, 6rem), calc((100vw - 1320px) / 2));
+  }
+  .not-found__telemetry {
+    align-self: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .not-found__name {
+    font-size: 1.3rem;
+  }
+}
+
+/* Short screens (phones in landscape): both columns fit one screen. The scene
+   gives up height so the readout and its links stay on it, and a link that
+   lacks room wraps whole onto a second row rather than breaking its label. */
+@media (max-height: 560px) and (min-width: 560px) {
+  .not-found {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    column-gap: clamp(1.25rem, 5vw, 3rem);
+    padding-block: 1.25rem;
+    row-gap: 0.75rem;
+  }
+  .not-found__title {
+    font-size: clamp(1.3rem, 7svh, 1.8rem);
+  }
+  .not-found__orbit {
+    gap: 0.5rem;
+  }
+  .not-found__scene {
+    max-width: min(560px, calc(40svh * 342 / 224));
+  }
+  .not-found__readout {
+    min-height: 0;
+    gap: 0.35rem;
+  }
+  .not-found__name {
+    font-size: 1.2rem;
+  }
+  .not-found__meta {
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+  }
+  .not-found__links {
+    gap: 0.5rem;
+  }
+  .not-found__links .pixel-btn {
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Fault: every effect is off, and the mark's ring is dashed and still  */
+/* ------------------------------------------------------------------ */
+
+/* Rendered by FaultBoundary outside Layout: no fluid, no ripple, no canvas.
+   #root is a flex column, where auto margins alone would shrink it to its content. */
+.fault {
+  width: 100%;
+  min-height: 100svh;
+  padding: clamp(3rem, 9vh, 5rem) clamp(1.25rem, 6vw, 6rem) 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 4vh, 2.5rem);
+}
+.fault__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+}
+.fault__words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.fault__kicker {
+  margin: 0;
+}
+.fault__line {
+  max-width: 48ch;
+}
+.fault__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.5rem;
+}
+.fault__mark {
+  display: flex;
+}
+/* The mark's art starts about 13% inside its box, so it is nudged onto the
+   text edge (left-aligned on phones, right-aligned from 900px). */
+.fault__mark svg {
+  width: 96px;
+  height: auto;
+  translate: -13% 0;
+  filter: drop-shadow(0 0 14px rgba(68, 116, 255, 0.55));
+}
+@media (min-width: 900px) {
+  .fault {
+    padding-inline: max(clamp(1.5rem, 6vw, 6rem), calc((100vw - 1320px) / 2));
+  }
+  .fault__head {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .fault__mark svg {
+    width: 220px;
+    translate: 13% 0;
+  }
+}
+/* Phones: Reload and Start over share one row at the same height. */
+@media (max-width: 640px) {
+  .fault__actions .pixel-btn--lg {
+    min-width: 7.5rem;
+    min-height: 46px;
+    padding: 0.7rem 1.35rem;
+    font-size: 0.92rem;
+    border-radius: 16px;
+  }
+}
+/* The brief "loading the latest build" sheet: words and mark together, centred. */
+.fault--reloading {
+  justify-content: center;
+}
+.fault--reloading .fault__head {
+  width: 100%;
+  max-width: 56rem;
+  margin-inline: auto;
+}
+/* A failure changes one part of the mark's shape, never its colour. */
+.is-fault .brand-mark-ring {
+  stroke-dasharray: 6 5;
+}
+
+.fault__telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.75rem;
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+}
+.fault__telemetry div {
+  display: flex;
+  gap: 0.6em;
+}
+.fault__telemetry dt {
+  font-weight: 600;
+}
+.fault__telemetry dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.fault__systems {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.fault__systems-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.fault__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  column-gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fault__system {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.75rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--border-subtle);
+}
+.fault__system-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.fault__system-status {
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+}
+.fault__system-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.1rem;
+  width: 100%;
+}
+.fault__system-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  font-size: 0.88rem;
+  color: var(--accent-bright);
+  text-decoration: underline;
+  text-decoration-color: rgba(96, 165, 250, 0.4);
+  text-underline-offset: 3px;
+}
+@media (pointer: coarse) {
+  .fault__system-links a {
+    min-height: 44px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
 /* Text glow                                                            */
 /* ------------------------------------------------------------------ */
 

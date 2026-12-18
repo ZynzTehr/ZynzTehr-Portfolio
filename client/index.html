@@ -32,6 +32,162 @@
     <meta name="twitter:title" content="Jorge Bucio | Full-stack and creative systems engineer" />
     <meta name="twitter:image" content="https://work.jorgebucio.com/assets/og-image.jpg" />
     <meta name="theme-color" content="#03060f" />
+    <style>
+      /* Boot fault: the static sheet inside #root, replaced by the app on its
+         first commit. Hidden during a normal start; shown at once when this
+         site's own script or stylesheet fails (boot-failed, set below), after
+         8 s without a start, or with JavaScript off (noscript). */
+      html {
+        background: #03060f;
+      }
+      .boot {
+        visibility: hidden;
+        animation: boot-late 0s 8s forwards;
+        box-sizing: border-box;
+        min-height: 100vh;
+        max-width: 44rem;
+        margin: 0 auto;
+        padding: 3rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 1rem;
+        color: #f4f7ff;
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      }
+      @keyframes boot-late {
+        to {
+          visibility: visible;
+        }
+      }
+      .boot__mark {
+        width: 96px;
+        height: 96px;
+        margin-bottom: 0.5rem;
+        /* The art starts about 14% inside its box; this sets it on the text edge. */
+        translate: -14% 0;
+      }
+      .boot__kicker {
+        margin: 0;
+        font:
+          600 0.7rem/1.4 "IBM Plex Mono",
+          ui-monospace,
+          monospace;
+        letter-spacing: 0.22em;
+        color: #60a5fa;
+      }
+      .boot__title {
+        margin: 0;
+        font-family: "Archivo", system-ui, -apple-system, sans-serif;
+        font-stretch: 125%;
+        font-weight: 700;
+        font-size: clamp(1.75rem, 5vw, 2.6rem);
+        line-height: 1.08;
+      }
+      .boot__line {
+        margin: 0;
+        max-width: 44ch;
+        line-height: 1.55;
+      }
+      .boot__links {
+        display: flex;
+        gap: 1.5rem;
+        margin: 0.5rem 0 0;
+      }
+      .boot__links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-weight: 600;
+        color: #60a5fa;
+        /* Declared, not inherited: the app stylesheet still loads when the
+           script fails, and its reset would take a default underline away. */
+        text-decoration: underline;
+        text-decoration-color: rgba(96, 165, 250, 0.45);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+      .boot__status {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .boot__failed,
+      .boot__nojs {
+        display: none;
+      }
+      .boot-failed .boot {
+        visibility: visible;
+        animation: none;
+      }
+      .boot-failed .boot__late {
+        display: none;
+      }
+      .boot-failed .boot__failed {
+        display: inline;
+      }
+    </style>
+    <noscript>
+      <style>
+        .boot {
+          visibility: visible;
+          animation: none;
+        }
+        .boot__late,
+        .boot__failed {
+          display: none;
+        }
+        .boot .boot__nojs {
+          display: inline;
+        }
+      </style>
+    </noscript>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var pageTitle = document.title;
+        // Only while the static sheet is on the page; the app replaces it on mount.
+        function say(title, text) {
+          var status = document.querySelector(".boot__status");
+          if (!status) return;
+          document.title = title;
+          status.textContent = text;
+          // If the app starts after all, it replaces the sheet: restore the page's title.
+          new MutationObserver(function (records, observer) {
+            if (document.querySelector(".boot")) return;
+            document.title = pageTitle;
+            observer.disconnect();
+          }).observe(status.parentNode, { childList: true });
+        }
+        // This site's own script or stylesheet failed to load, or its code failed to run.
+        addEventListener(
+          "error",
+          function (event) {
+            var el = event.target;
+            var fromWindow = el === window;
+            var url = fromWindow ? event.filename : el && (el.src || el.href);
+            var ours = url && url.indexOf(location.origin + "/") === 0;
+            if (!ours || !(fromWindow || /^(SCRIPT|LINK)$/.test(el.tagName))) return;
+            if (!document.querySelector(".boot") || root.classList.contains("boot-failed")) return;
+            root.classList.add("boot-failed");
+            say("The site could not start | Jorge Bucio", "The site could not start.");
+          },
+          true,
+        );
+        // The sheet itself appears by CSS at 8 s; this tells assistive technology.
+        setTimeout(function () {
+          if (!root.classList.contains("boot-failed"))
+            say(
+              "Still starting | Jorge Bucio",
+              "Still starting. This is taking longer than it should.",
+            );
+        }, 8000);
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -40,7 +196,74 @@
     />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <p class="boot__status" role="status"></p>
+      <main class="boot" aria-labelledby="boot-title">
+        <svg class="boot__mark" viewBox="-2 -2 124 124" aria-hidden="true">
+          <polygon
+            points="60.00,21.00 93.77,40.50 93.77,79.50 60.00,99.00 26.23,79.50 26.23,40.50"
+            fill="#1c49d4"
+          />
+          <polygon
+            points="60.00,25.00 90.31,42.50 90.31,77.50 60.00,95.00 29.69,77.50 29.69,42.50"
+            fill="#2c62ef"
+          />
+          <polygon
+            points="60.00,34.00 82.52,47.00 82.52,73.00 60.00,86.00 37.48,73.00 37.48,47.00"
+            fill="#03060f"
+          />
+          <polygon points="60.00,40.00 77.32,50.00 42.68,70.00 42.68,50.00" fill="#4a80f8" />
+          <polygon points="77.32,50.00 77.32,70.00 60.00,80.00 42.68,70.00" fill="#2563eb" />
+          <ellipse
+            cx="60"
+            cy="60"
+            rx="47"
+            ry="11.5"
+            transform="rotate(-31 60 60)"
+            fill="none"
+            stroke="#03060f"
+            stroke-width="7"
+          />
+          <ellipse
+            cx="60"
+            cy="60"
+            rx="47"
+            ry="11.5"
+            transform="rotate(-31 60 60)"
+            fill="none"
+            stroke="#7cc4f5"
+            stroke-width="3.2"
+            stroke-dasharray="6 5"
+          />
+          <circle cx="83.26" cy="36.24" r="7.2" fill="#03060f" />
+          <circle cx="83.26" cy="36.24" r="4.6" fill="#93d2fb" />
+        </svg>
+        <p class="boot__kicker">
+          <span class="boot__late">ZYNZTEHR // STARTING</span>
+          <span class="boot__failed boot__nojs">ZYNZTEHR // FAULT</span>
+        </p>
+        <h1 id="boot-title" class="boot__title">
+          <span class="boot__late">Still starting</span>
+          <span class="boot__failed boot__nojs">The site could not start</span>
+        </h1>
+        <p class="boot__line">
+          <span class="boot__late"
+            >This is taking longer than it should. Reload, or see every system on GitHub.</span
+          >
+          <span class="boot__failed"
+            >Its code did not load in this browser. Reload, or see every system on GitHub.</span
+          >
+          <span class="boot__nojs"
+            >This site needs JavaScript to draw its orbit. Turn it on and reload, or see every
+            system on GitHub.</span
+          >
+        </p>
+        <p class="boot__links">
+          <a href="/">Reload</a>
+          <a href="https://github.com/ZynzTehr">Open GitHub</a>
+        </p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

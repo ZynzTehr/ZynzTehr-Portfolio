@@ -93,6 +93,8 @@ Uses `HashRouter` at `base: "/"` on `https://work.jorgebucio.com`:
 
 - `/#/` renders `Landing` (`GlyphRain` and `Ripple` backdrop, `OrbitParticles`, three-beat prologue sequence, and `Skip` shortcut while prefetching `Home`).
 - `/#/home` renders `Home` (`DevHud`, `ProjectCarousel` or inline `ProjectStage`, click-to-unlock `ParticleScroll` repository index, viewport-bottom `Laser` horizon, and closing coda).
+- Any other route renders `NotFound` (the mark's ring widens into an orbit of every system, closest match to the address first). A path that is not a file (`/nope`) gets `dist/404.html`, the same app, with HTTP 404; `main.tsx` turns it into the route `/#/nope`.
+- A render error anywhere shows `FaultBoundary`'s static fault sheet (no effects, every system as plain links); a code chunk that fails to load reloads the page once first. `index.html` carries a static sheet for a bundle that never starts and for JavaScript turned off.
 
 ### Scripts (`client/package.json`)
 
@@ -100,14 +102,14 @@ Uses `HashRouter` at `base: "/"` on `https://work.jorgebucio.com`:
 | --- | --- |
 | `npm --prefix client run dev` | Starts local Vite+ development server on `http://localhost:5173` |
 | `npm --prefix client run sync` | Fetches `ZynzTehr` repos, generates missing SVG art, and formats `projects.json` |
-| `npm --prefix client run check` | Runs `vp check` (Oxfmt formatting + type-aware Oxlint across 89 files) |
-| `npm --prefix client run build` | Runs `sync` (skipped when `SKIP_REPO_SYNC=1`), `tsc -b`, and `vp build` into `client/dist/` |
+| `npm --prefix client run check` | Runs `vp check` (Oxfmt formatting + type-aware Oxlint across the client sources) |
+| `npm --prefix client run build` | Runs `sync` (skipped when `SKIP_REPO_SYNC=1`), `tsc -b`, and `vp build` into `client/dist/`, then copies `index.html` to `404.html` |
 | `npm --prefix client run preview` | Serves the production bundle locally on `http://127.0.0.1:4173` |
 
 ### Continuous integration and deployment
 
 - **GitHub Actions CI (`.github/workflows/ci.yml`).** Runs on `ubuntu-latest` for every `push` to `main` and every `pull_request` with read-only permissions (`contents: read`), SHA-pinned actions, Node 24, and locked `npm ci`. Executes `npm run check`, `npx tsc -b`, and a hermetic production bundle build (`SKIP_REPO_SYNC=1 npm run build`).
-- **Vercel production deployment (`vercel.json`).** Deploys `client/dist` to `https://work.jorgebucio.com` using `npm --prefix client ci` and `npm --prefix client run build`.
+- **Vercel production deployment (`vercel.json`).** Deploys `client/dist` to `https://work.jorgebucio.com` using `npm --prefix client ci` and `npm --prefix client run build`. Vercel answers any path that is not a file with `404.html` and HTTP 404. Routes are in the hash, so there is no catch-all rewrite.
 
 ---
 
@@ -144,6 +146,6 @@ SKIP_REPO_SYNC=1 npm --prefix client run build && npm --prefix client audit
 
 Expected output:
 
-- `vp check` reports `0` formatting issues, `0` warnings, and `0` lint or type errors across all 89 files.
+- `vp check` reports `0` formatting issues, `0` warnings, and `0` lint or type errors across the client sources.
 - `SKIP_REPO_SYNC=1 npm --prefix client run build` exits `0` without modifying tracked files and emits `client/dist/`.
 - `npm --prefix client audit` reports `found 0 vulnerabilities`.

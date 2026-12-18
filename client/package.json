@@ -7,7 +7,7 @@
     "dev": "vp dev",
     "sync": "node scripts/sync-repos.js && node scripts/generate-art.js && vp fmt src/components/project-arts/generated src/data/projects.json",
     "prebuild": "npm run sync",
-    "build": "tsc -b && vp build",
+    "build": "tsc -b && vp build && cp dist/index.html dist/404.html",
     "lint": "vp lint",
     "check": "vp check",
     "fmt": "vp fmt",

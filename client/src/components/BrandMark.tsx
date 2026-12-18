@@ -1,4 +1,5 @@
 import React from "react";
+import { RING, SAT_T } from "./markGeometry";
 
 /**
  * The hex-orbit mark: the site's one persistent object, hand-built as vector
@@ -33,9 +34,6 @@ function coreHalves(cx: number, cy: number, r: number): [string, string] {
   // p: 0 top, 1 upper-right, 2 lower-right, 3 bottom, 4 lower-left, 5 upper-left
   return [`${p[0]} ${p[1]} ${p[4]} ${p[5]}`, `${p[1]} ${p[2]} ${p[3]} ${p[4]}`];
 }
-
-const RING = { cx: 60, cy: 60, rx: 47, ry: 11.5, rotate: -31 };
-const SAT_T = 0.13;
 
 function ringPoint(t: number): { x: number; y: number } {
   const a = t * Math.PI * 2;

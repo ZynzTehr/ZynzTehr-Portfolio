@@ -273,8 +273,9 @@ const Landing: React.FC = () => {
   // Fetch the orbit while the prologue plays, once the first paint has settled.
   useEffect(() => {
     const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1200));
+    // A failed prefetch stays quiet; Launch fetches again.
     const handle = idle(() => {
-      void loadHome();
+      loadHome().catch(() => {});
     });
     return () => {
       if (window.cancelIdleCallback && typeof handle === "number")
