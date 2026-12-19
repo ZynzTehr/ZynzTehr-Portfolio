@@ -7,7 +7,7 @@ import MatchMakerArt from "./MatchMakerArt";
 import SuperQuizArt from "./SuperQuizArt";
 import SchoolDirectoryArt from "./SchoolDirectoryArt";
 import LoanCalcArt from "./LoanCalcArt";
-import AuraListArt from "./AuraListArt";
+import TrelenArt from "./TrelenArt";
 import TicTacToeArt from "./TicTacToeArt";
 import TlmRedesignArt from "./TlmRedesignArt";
 import RpsSpockArt from "./RpsSpockArt";
@@ -28,6 +28,8 @@ import NextChapterWeekOneArt from "./NextChapterWeekOneArt";
 import VscodeFxArt from "./VscodeFxArt";
 import ZynzTehrProfileArt from "./ZynzTehrProfileArt";
 import PocketsteadArt from "./PocketsteadArt";
+import ZyngrFaucetArt from "./ZyngrFaucetArt";
+import CryptoDunksArt from "./CryptoDunksArt";
 
 interface ProjectArtProps {
   projectId: string;
@@ -63,6 +65,10 @@ const ProjectArt: React.FC<ProjectArtProps> = ({
       return <VscodeFxArt />;
     case "pocketstead":
       return <PocketsteadArt />;
+    case "zyngr-token-faucet":
+      return <ZyngrFaucetArt />;
+    case "crypto-dunks-opend":
+      return <CryptoDunksArt />;
     case "new-age-chess":
     case "newagechess":
       return <NewAgeChessArt />;
@@ -97,9 +103,8 @@ const ProjectArt: React.FC<ProjectArtProps> = ({
     case "loan-calculator":
       return <LoanCalcArt />;
 
-    case "auralist-web":
-    case "auralist":
-      return <AuraListArt />;
+    case "trelen-web":
+      return <TrelenArt />;
 
     case "tic-tac-toe":
       return <TicTacToeArt />;

@@ -27,6 +27,8 @@ export interface Project {
 }
 
 const TITLE_OVERRIDES: Record<string, string> = {
+  "zyngr-token-faucet": "ZYNGR Token Faucet",
+  "crypto-dunks-opend": "CryptoDunks OpenD",
   musicport: "MusicPort",
   "vscode-fx": "VSCode FX",
   anibeam: "AniBeam",
@@ -42,7 +44,6 @@ const TITLE_OVERRIDES: Record<string, string> = {
   "match-maker": "Match Maker",
   "school-directory": "School Directory",
   loancalculator: "Loan Calculator",
-  "auralist-web": "AuraList Web",
   "tic-tac-toe-withai": "Tic Tac Toe with AI",
   "tic-tac-toe": "Tic Tac Toe",
   "tlm-website-redesign": "TLM Website Redesign",
@@ -115,6 +116,8 @@ export function formatProjectDate(isoDate?: string): string {
 }
 
 const CATEGORY_MAP: Record<string, Project["category"]> = {
+  "zyngr-token-faucet": "Web3 & Blockchain",
+  "crypto-dunks-opend": "Web3 & Blockchain",
   pocketstead: "Web Application",
   musicport: "Full-Stack",
   "vscode-fx": "3D & Creative UI",
@@ -131,7 +134,7 @@ const CATEGORY_MAP: Record<string, Project["category"]> = {
   "match-maker": "Full-Stack",
   "school-directory": "Frontend",
   loancalculator: "Full-Stack",
-  "auralist-web": "Frontend",
+  "trelen-web": "Frontend",
   "tic-tac-toe-withai": "Frontend",
   "tic-tac-toe": "Frontend",
   "tlm-website-redesign": "Frontend",
@@ -176,4 +179,5 @@ export const categories = [
   "Frontend",
   "3D & Creative UI",
   "Web Application",
+  "Web3 & Blockchain",
 ] as const;

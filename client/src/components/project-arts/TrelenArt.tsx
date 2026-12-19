@@ -1,6 +1,6 @@
 import React from "react";
 
-// AuraList: the offline-first iOS to-do app, glowing in its aura, with the
+// Trelen (formerly AuraList): the offline-first iOS to-do app, glowing in its aura, with the
 // privacy policy page this repo publishes standing behind it.
 
 // Task rows on the phone screen. `done` rows show a filled check and a struck line.
@@ -19,7 +19,7 @@ const SECTIONS: { y: number; lines: number[] }[] = [
   { y: 184, lines: [90, 56] },
 ];
 
-const AuraListArt: React.FC = () => {
+const TrelenArt: React.FC = () => {
   return (
     <div className="w-full h-full relative flex items-center justify-center overflow-hidden">
       <svg
@@ -255,7 +255,7 @@ const AuraListArt: React.FC = () => {
             <rect x="-1" y="2" width="2" height="5" rx="1" fill="#0d59ff" />
           </g>
 
-          {/* ===== iPhone with the AuraList task list ===== */}
+          {/* ===== iPhone with the Trelen task list ===== */}
           <g>
             <rect
               x="360"
@@ -410,7 +410,7 @@ const AuraListArt: React.FC = () => {
             fontWeight="bold"
             letterSpacing="1"
           >
-            AURALIST // iOS LEGAL
+            TRELEN // iOS LEGAL
           </text>
         </g>
       </svg>
@@ -418,4 +418,4 @@ const AuraListArt: React.FC = () => {
   );
 };
 
-export default AuraListArt;
+export default TrelenArt;

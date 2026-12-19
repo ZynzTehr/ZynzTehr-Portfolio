@@ -14,8 +14,9 @@ const GITHUB_USERNAME = "ZynzTehr";
 const EXCLUDED_REPOS = ["ZynzTehr-Portfolio", "ZynzTehr", "gate-4"];
 
 /**
- * A project's media lives in its own repo root: portfolio.webp (the still) and,
- * when present, portfolio.mp4 (the motion clip). The clip is detected per repo,
+ * A project's media lives in its own repo root: portfolio.webp (the still, or
+ * the README's screenshot.png when that is all the root has) and, when
+ * present, portfolio.mp4 (the motion clip). The clip is detected per repo,
  * so adding or replacing it in the project repo is all it takes; nothing here
  * lists which repos have one. Raw file checks do not count against the API
  * rate limit.
@@ -80,6 +81,8 @@ function applyMediaOverrides(projects) {
 
 const TITLE_OVERRIDES = {
   "zynztehr-profile": "Profile Hub",
+  "zyngr-token-faucet": "ZYNGR Token Faucet",
+  "crypto-dunks-opend": "CryptoDunks OpenD",
   musicport: "MusicPort",
   "vscode-fx": "VSCode FX",
   anibeam: "AniBeam",
@@ -95,7 +98,6 @@ const TITLE_OVERRIDES = {
   "match-maker": "Match Maker",
   "school-directory": "School Directory",
   loancalculator: "Loan Calculator",
-  "auralist-web": "AuraList Web",
   "tic-tac-toe-withai": "Tic Tac Toe with AI",
   "tic-tac-toe": "Tic Tac Toe",
   "tlm-website-redesign": "TLM Website Redesign",
@@ -133,7 +135,7 @@ const BASELINE_MILESTONE_DATES = {
   "match-maker": "2026-08-20T20:07:19Z",
   "soda-diner": "2026-08-20T20:06:57Z",
   "school-directory": "2026-08-19T19:43:01Z",
-  "auralist-web": "2026-04-17T21:38:32Z",
+  "trelen-web": "2026-04-17T21:38:32Z",
   "tic-tac-toe": "2026-03-11T18:55:02Z",
   "tlm-website-redesign": "2026-03-11T18:23:00Z",
   "rock-paper-scissors-spock": "2026-03-11T17:19:33Z",
@@ -144,6 +146,16 @@ const BASELINE_MILESTONE_DATES = {
 };
 
 const CURATED_REPO_METADATA = {
+  "zyngr-token-faucet": {
+    category: "Web3 & Blockchain",
+    techStack: ["Motoko", "React", "Internet Computer", "Webpack"],
+    topics: ["token-faucet", "motoko-canister", "token-transfer"],
+  },
+  "crypto-dunks-opend": {
+    category: "Web3 & Blockchain",
+    techStack: ["Motoko", "React", "Internet Computer", "Webpack"],
+    topics: ["nft-marketplace", "nft-minting", "actor-classes"],
+  },
   pocketstead: {
     category: "Web Application",
     techStack: ["React", "TypeScript", "Tailwind CSS", "GSAP"],
@@ -244,7 +256,7 @@ const CURATED_REPO_METADATA = {
     techStack: ["TypeScript", "OOP Classes", "Node.js FS", "CLI"],
     topics: ["inheritance-tree", "data-parser", "academic-records"],
   },
-  "auralist-web": {
+  "trelen-web": {
     category: "Frontend",
     techStack: ["HTML5", "CSS3", "Static Docs"],
     topics: ["ios-companion", "privacy-policy", "app-support"],
@@ -421,7 +433,12 @@ async function syncRepositories() {
       }
     }
 
-    const previewImage = `https://raw.githubusercontent.com/${GITHUB_USERNAME}/${repo.name}/${branch}/portfolio.webp`;
+    const stillFile =
+      !(await rootFileExists(repo.name, branch, "portfolio.webp")) &&
+      (await rootFileExists(repo.name, branch, "screenshot.png"))
+        ? "screenshot.png"
+        : "portfolio.webp";
+    const previewImage = `https://raw.githubusercontent.com/${GITHUB_USERNAME}/${repo.name}/${branch}/${stillFile}`;
     const hasVideo = await rootFileExists(repo.name, branch, "portfolio.mp4");
     const videoUrl = hasVideo
       ? `https://raw.githubusercontent.com/${GITHUB_USERNAME}/${repo.name}/${branch}/portfolio.mp4`
